@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07090d">
+  <title>Usman Balouch — Cockroach | Free Online &amp; AI Tools</title>
+  <meta name="description" content="Usman Balouch (Cockroach). I build free online tools, AI tools, websites, and mobile web apps that work on slow internet and simple Android phones.">
+  <meta property="og:title" content="Usman Balouch — Cockroach">
+  <meta property="og:description" content="Free online tools, AI tools, websites, and mobile web apps — built for slow internet and simple Android phones.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    /* =========================================================
+       COCKROACH 3D THEME — "Obsidian Carapace"
+       Electric lime + bioluminescent teal on deep obsidian.
+       Built without external libraries so it stays fast on
+       slow internet and simple Android phones.
+       ========================================================= */
+    :root {
+      --bg-0: #07090d;
+      --bg-1: #0d121b;
+      --bg-2: #141c28;
+      --bg-3: #1b2635;
+      --accent: #b8ff29;
+      --accent-soft: rgba(184, 255, 41, 0.14);
+      --accent-line: rgba(184, 255, 41, 0.28);
+      --teal: #38f2c6;
+      --amber: #ffbe3d;
+      --text: #ecf4ef;
+      --muted: #9fb0be;
+      --line: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+      --max-width: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 85% 0%, rgba(184, 255, 41, 0.08), transparent 65%),
+        radial-gradient(800px 600px at 0% 30%, rgba(56, 242, 198, 0.06), transparent 65%),
+        var(--bg-0);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(184, 255, 41, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 255, 41, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 35%, black 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, black 20%, transparent 80%);
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 12px; }
+    h1 { font-size: clamp(2.1rem, 6.5vw, 3.8rem); letter-spacing: -0.03em; font-weight: 800; }
+    h2 { font-size: clamp(1.6rem, 4.2vw, 2.4rem); letter-spacing: -0.02em; }
+    h3 { font-size: 1.12rem; }
+    p { margin: 0 0 14px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--accent);
+      color: #07090d;
+      padding: 10px 14px;
+      border-radius: 8px;
+      z-index: 100;
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 8px; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 13, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      padding-bottom: 6px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-cube {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), #5ad614);
+      color: #07090d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      box-shadow: 3px 3px 0 rgba(184, 255, 41, 0.25), 0 0 18px rgba(184, 255, 41, 0.35);
+    }
+    .brand span.tag { font-weight: 600; color: var(--accent); font-size: 0.85rem; }
+    .header-cv {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--accent-line);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 7px 13px;
+      border-radius: 10px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .main-nav {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s, background 0.15s;
+    }
+    .main-nav a:hover { background: var(--bg-2); color: var(--accent); }
+
+    @media (max-width: 460px) {
+      .brand { white-space: nowrap; font-size: 1rem; }
+      .brand span.tag { display: none; }
+    }
+
+    @media (min-width: 880px) {
+      .header-inner { flex-direction: row; align-items: center; justify-content: space-between; padding-top: 11px; padding-bottom: 11px; }
+      .main-nav { gap: 2px; }
+    }
+
+    section { padding: 64px 0; position: relative; }
+    .section-head { max-width: 680px; margin-bottom: 28px; }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-kicker::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .lead { font-size: 1.1rem; color: var(--muted); margin-bottom: 26px; max-width: 620px; }
+    .muted { color: var(--muted); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #07090d;
+      box-shadow: 0 5px 0 #4f7f0c, 0 12px 28px rgba(184, 255, 41, 0.2);
+      transform: translateY(0);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #4f7f0c, 0 16px 34px rgba(184, 255, 41, 0.28); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4f7f0c; }
+    .btn-secondary {
+      background: rgba(20, 28, 40, 0.85);
+      color: var(--text);
+      border-color: var(--line);
+      box-shadow: 0 5px 0 #05070a, 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .btn-secondary:hover { box-shadow: 0 7px 0 #05070a, 0 0 22px rgba(184, 255, 41, 0.15); border-color: var(--accent-line); }
+    .btn-small { min-height: 40px; padding: 8px 14px; font-size: 0.88rem; }
+
+    /* HERO + 3D STAGE */
+    .hero { padding: 42px 0 70px; overflow: hidden; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 32px; }
+      .hero { padding: 64px 0 86px; }
+    }
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid var(--accent-line);
+      background: rgba(184, 255, 41, 0.08);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .hero-title-3d {
+      text-shadow:
+        0 1px 0 #2d4518,
+        0 2px 0 #284015,
+        0 3px 0 #233913,
+        0 4px 0 #1e3210,
+        0 6px 0 #16240c,
+        0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .hero-title-3d .hl { color: var(--accent); }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+      perspective: 700px;
+    }
+    .stat-chip {
+      background: linear-gradient(160deg, var(--bg-2), var(--bg-1));
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--accent-line);
+      border-radius: 12px;
+      padding: 10px 15px;
+      min-width: 118px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      transform: rotateX(8deg) rotateY(-6deg);
+    }
+    .stat-chip strong { display: block; font-size: 1.35rem; color: var(--accent); line-height: 1.1; }
+    .stat-chip span { font-size: 0.78rem; color: var(--muted); }
+
+    .scene-wrap {
+      position: relative;
+      perspective: 1000px;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+    }
+    .scene-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(6deg) rotateY(-10deg);
+      transition: transform 0.25s ease-out;
+      border-radius: 24px;
+    }
+    .scene-card {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, rgba(184, 255, 41, 0.12), rgba(13, 18, 27, 0.9) 68%);
+      border: 1px solid var(--accent-line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(56, 242, 198, 0.06),
+        0 0 50px rgba(184, 255, 41, 0.08);
+      aspect-ratio: 1 / 1;
+      transform-style: preserve-3d;
+    }
+    #hero-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hud-corner {
+      position: absolute;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: rgba(7, 9, 13, 0.75);
+      border: 1px solid var(--accent-line);
+      padding: 5px 9px;
+      border-radius: 7px;
+      pointer-events: none;
+    }
+    .hud-tl { top: 14px; left: 14px; }
+    .hud-br { bottom: 14px; right: 14px; color: var(--teal); border-color: rgba(56, 242, 198, 0.3); }
+
+    .float-chip {
+      position: absolute;
+      z-index: 3;
+      background: rgba(20, 28, 40, 0.92);
+      border: 1px solid var(--accent-line);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+    .fc-1 { top: -16px; left: 18px; transform: translateZ(60px); color: var(--accent); }
+    .fc-2 { bottom: 12%; left: -6px; transform: translateZ(40px); color: var(--teal); border-color: rgba(56, 242, 198, 0.35); }
+    .fc-3 { top: 15%; right: -8px; transform: translateZ(75px); color: var(--text); }
+
+    .scene-actions { display: flex; justify-content: center; margin-top: 14px; }
+    .motion-toggle {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      min-height: 32px;
+      cursor: pointer;
+    }
+    .motion-toggle:hover { color: var(--accent); border-color: var(--accent-line); }
+
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 780px) { .two-col { grid-template-columns: 1.25fr 1fr; gap: 40px; } }
+
+    .info-box {
+      border: 1px solid var(--line);
+      background: linear-gradient(165deg, var(--bg-2), var(--bg-1));
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 6px 0 #05070a;
+    }
+    .fact-list { list-style: none; padding: 0; margin: 0; }
+    .fact-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .fact-list li:last-child { border-bottom: 0; }
+    .fact-list strong { display: block; font-size: 0.8rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .fact-list a { color: var(--text); word-break: break-word; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; perspective: 1200px; }
+    @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: linear-gradient(165deg, var(--bg-2) 0%, var(--bg-1) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38), 0 5px 0 #05070a, inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transform-style: preserve-3d;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.55;
+    }
+    .card:hover {
+      border-color: var(--accent-line);
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.5), 0 7px 0 #05070a, 0 0 28px rgba(184, 255, 41, 0.09);
+    }
+    @media (hover: none) {
+      .card:hover { transform: none; }
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .card h3 { margin: 0; }
+    .card-link {
+      margin-top: auto;
+      padding-top: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--accent);
+      text-decoration: none;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .card-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: rgba(56, 242, 198, 0.09);
+      border: 1px solid rgba(56, 242, 198, 0.22);
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .tools-controls {
+      background: linear-gradient(160deg, var(--bg-2), var(--bg-1));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 0 #05070a;
+    }
+    .search-label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 7px; color: var(--text); }
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 15px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-0);
+      color: var(--text);
+    }
+    .search-input::placeholder { color: #6c7d8d; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      min-height: 40px;
+      padding: 7px 14px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: 1px solid var(--line);
+      background: var(--bg-1);
+      color: var(--muted);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent-line); }
+    .chip[aria-pressed="true"] { background: var(--accent); color: #07090d; border-color: var(--accent); box-shadow: 0 0 20px rgba(184, 255, 41, 0.25); }
+    .tools-count { font-size: 0.9rem; color: var(--muted); margin: 0 0 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tool-card[hidden] { display: none !important; }
+    .empty-state { display: none; padding: 26px; text-align: center; border: 1px dashed var(--accent-line); border-radius: var(--radius); }
+    .empty-state.is-visible { display: block; }
+
+    .featured-card {
+      background: linear-gradient(160deg, rgba(184, 255, 41, 0.08), var(--bg-1) 65%);
+      border-color: var(--accent-line);
+    }
+    .featured-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .card ul { margin: 4px 0 8px; padding-left: 20px; color: var(--muted); font-size: 0.94rem; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 880px) { .contact-grid { grid-template-columns: 1fr 1.1fr; gap: 32px; } }
+
+    .contact-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .contact-links a {
+      display: flex;
+      flex-direction: column;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-decoration: none;
+      background: linear-gradient(160deg, var(--bg-2), var(--bg-1));
+      min-height: 58px;
+      word-break: break-word;
+      box-shadow: 0 4px 0 #05070a;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .contact-links a:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+    .contact-links strong { font-size: 0.95rem; }
+    .contact-links span { font-size: 0.85rem; color: var(--muted); }
+
+    .contact-form {
+      background: linear-gradient(165deg, var(--bg-2), var(--bg-1));
+      border: 1px solid var(--accent-line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 0 #05070a, 0 20px 44px rgba(0, 0, 0, 0.4);
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-0);
+      color: var(--text);
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .form-status { font-size: 0.9rem; margin: 12px 0 0; color: var(--accent); }
+
+    footer {
+      padding: 32px 0 96px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: var(--bg-1);
+      border-top: 1px solid var(--line);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+    .footer-links a { color: var(--text); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+
+    .quick-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(7, 9, 13, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      z-index: 40;
+    }
+    .quick-bar .btn { min-height: 44px; font-size: 0.9rem; padding: 8px 10px; }
+    @media (min-width: 768px) {
+      .quick-bar { display: none; }
+      footer { padding-bottom: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .scene-3d, .stat-chip { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <a class="brand" href="#home"><span class="brand-cube">C</span> Usman Balouch <span class="tag">/ Cockroach</span></a>
+        <a class="header-cv" href="usman-balouch-cv.pdf" download>Download CV</a>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#tools">My Tools</a>
+        <a href="#featured">Featured</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="tagline-pill"><span class="dot-live"></span> Free tools · Built for slow internet &amp; simple Android</span>
+          <h1 class="hero-title-3d">I'm Usman Balouch.<br><span class="hl">Cockroach</span> builds tools that survive.</h1>
+          <p class="lead">
+            I make free online tools, AI tools, websites, and mobile web apps under the name <strong>Cockroach</strong>.
+            Like my brand's namesake, they keep going in tough conditions — weak signal, cheap phones, and slow browsers.
+          </p>
+          <div class="btn-row">
+            <a class="btn" href="#tools">Explore 23 free tools ↗</a>
+            <a class="btn btn-secondary" href="https://wa.me/923052345381" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip"><strong>23</strong><span>Free tools live</span></div>
+            <div class="stat-chip"><strong>3G</strong><span>Slow-net ready</span></div>
+            <div class="stat-chip"><strong>100%</strong><span>Browser-based</span></div>
+          </div>
+        </div>
+
+        <div class="scene-wrap">
+          <div class="scene-3d" id="scene-3d">
+            <span class="float-chip fc-1">⚡ Fast on 3G</span>
+            <span class="float-chip fc-2">◈ Android ready</span>
+            <span class="float-chip fc-3">✦ Free &amp; online</span>
+            <div class="scene-card">
+              <canvas id="hero-canvas" aria-label="Interactive 3D rotating structure" role="img"></canvas>
+              <span class="hud-corner hud-tl">COCKROACH // CORE_3D</span>
+              <span class="hud-corner hud-br">RESILIENCE MODE: ON</span>
+            </div>
+          </div>
+          <div class="scene-actions">
+            <button type="button" class="motion-toggle" id="motion-toggle">Pause 3D motion</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">About</span>
+          <h2>Who is behind Cockroach?</h2>
+        </div>
+        <div class="two-col">
+          <div>
+            <p>
+              I'm <strong>Usman Balouch</strong>, also known online as <strong>Cockroach</strong>. I build free websites and web tools and put them online for anyone to use.
+            </p>
+            <p>
+              My tools run in your phone's browser — hosted on platforms like Vercel, Hugging Face Spaces, and other lightweight hosts.
+              You tap a link, use the tool, and you're done. No app store downloads and no heavy installs.
+            </p>
+            <p>
+              I care about simple English, buttons you can tap easily on a small screen, and pages that load even when the signal bar barely shows one bar.
+              I don't claim fake degrees or fake jobs — I learn by building and shipping real tools.
+            </p>
+          </div>
+          <div class="info-box">
+            <h3>Quick facts</h3>
+            <ul class="fact-list">
+              <li><strong>Name</strong> Usman Balouch</li>
+              <li><strong>Brand</strong> Cockroach</li>
+              <li><strong>What I build</strong> Free online tools, AI tools, websites, mobile web apps</li>
+              <li><strong>Built for</strong> Slow internet &amp; simple Android phones</li>
+              <li><strong>Email</strong> <a href="mailto:usmanbalouch2762@gmail.com">usmanbalouch2762@gmail.com</a></li>
+              <li><strong>Older portfolio</strong> <a href="https://cockroach-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">cockroach-portfolio.vercel.app ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY TOOLS -->
+    <section id="tools">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">My Tools</span>
+          <h2>All 23 free tools</h2>
+          <p class="muted">Downloader is first, followed by all the tools after it. Search by name or tap a category.</p>
+        </div>
+
+        <div class="tools-controls">
+          <label class="search-label" for="tool-search">Search tools</label>
+          <input class="search-input" id="tool-search" type="search" placeholder="Try: TikTok, image, prompt, APK..." autocomplete="off">
+          <div class="filter-bar" role="group" aria-label="Filter tools by category">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All (23)</button>
+            <button type="button" class="chip" data-filter="download" aria-pressed="false">Download &amp; Video (6)</button>
+            <button type="button" class="chip" data-filter="media" aria-pressed="false">Image &amp; Audio (5)</button>
+            <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI &amp; Text (5)</button>
+            <button type="button" class="chip" data-filter="more" aria-pressed="false">More Tools (7)</button>
+          </div>
+        </div>
+
+        <p class="tools-count" id="tools-count" aria-live="polite">Showing all 23 tools</p>
+
+        <div class="grid grid-3" id="tools-grid">
+          <article class="card tool-card" data-category="download" data-name="downloader cockroach cyber download">
+            <div class="card-top"><h3>Downloader</h3><span class="badge">Download</span></div>
+            <p>My main Cockroach downloader website for browser downloads.</p>
+            <a class="card-link" href="https://cockroachcyber.web.id" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="more" data-name="daily everyday tools daily tools">
+            <div class="card-top"><h3>Daily</h3><span class="badge">Everyday</span></div>
+            <p>A collection of small everyday tools in one place.</p>
+            <a class="card-link" href="https://cockroach-daily-tools.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="more" data-name="methods how to guides steps">
+            <div class="card-top"><h3>Methods</h3><span class="badge">Guides</span></div>
+            <p>Methods, steps, and practical how-to notes in one page.</p>
+            <a class="card-link" href="https://cockroach-methods.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="ai" data-name="text tools writing format words">
+            <div class="card-top"><h3>Text</h3><span class="badge">AI &amp; Text</span></div>
+            <p>Quick text tools for cleaning, changing, and formatting words.</p>
+            <a class="card-link" href="https://cockroach-text-tools.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="media" data-name="image studio ai image generator pictures art">
+            <div class="card-top"><h3>Image Studio</h3><span class="badge">Image</span></div>
+            <p>AI Image Studio for creating pictures in your browser.</p>
+            <a class="card-link" href="https://cockroach-ai-image-studio.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="media" data-name="editor image editor photo edit crop">
+            <div class="card-top"><h3>Editor</h3><span class="badge">Image</span></div>
+            <p>Simple image editor made to work on a phone screen.</p>
+            <a class="card-link" href="https://cockroach-image-editor.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="ai" data-name="prompt motion video animation prompt">
+            <div class="card-top"><h3>Prompt Motion</h3><span class="badge">AI &amp; Prompts</span></div>
+            <p>Prompt helper focused on motion and video-style ideas.</p>
+            <a class="card-link" href="https://cockroach-prompt-motion.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="download" data-name="drive saver google drive save files">
+            <div class="card-top"><h3>Drive Saver</h3><span class="badge">Download</span></div>
+            <p>Simple helper for saving files from Drive links.</p>
+            <a class="card-link" href="https://cockroach-drive-saver.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="media" data-name="music studio audio sound songs">
+            <div class="card-top"><h3>Music</h3><span class="badge">Audio</span></div>
+            <p>Music Studio for working with music and sounds in the browser.</p>
+            <a class="card-link" href="https://cockroach-music-studio.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="media" data-name="lyrics studio song words write lyrics">
+            <div class="card-top"><h3>Lyrics</h3><span class="badge">Audio</span></div>
+            <p>Lyrics Studio to write and arrange song lyrics.</p>
+            <a class="card-link" href="https://cockroach-lyrics-studio.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="download" data-name="webm mp4 converter convert video format">
+            <div class="card-top"><h3>WebM</h3><span class="badge">Converter</span></div>
+            <p>WebM to MP4 converter — change video format in a simple page.</p>
+            <a class="card-link" href="https://cockroach-webm-mp4-converter.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="download" data-name="tiktok dl download tiktok video">
+            <div class="card-top"><h3>TikTok DL</h3><span class="badge">Download</span></div>
+            <p>TikTok downloader for saving TikTok videos from links.</p>
+            <a class="card-link" href="https://cockroach-tiktok-downloader.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="download" data-name="youtube trimmer cut video trim youtube">
+            <div class="card-top"><h3>YouTube Trimmer</h3><span class="badge">Video</span></div>
+            <p>Trim and cut parts of a YouTube video without heavy software.</p>
+            <a class="card-link" href="https://cockroach-youtube-trimmer.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="more" data-name="live tv watch television stream">
+            <div class="card-top"><h3>Live TV</h3><span class="badge">Live</span></div>
+            <p>Watch live TV streams inside a plain web player.</p>
+            <a class="card-link" href="https://cockroach-live-tv.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="more" data-name="live sports watch match games">
+            <div class="card-top"><h3>Live Sports</h3><span class="badge">Live</span></div>
+            <p>Live sports page for following and watching matches.</p>
+            <a class="card-link" href="https://cockroach-live-sports.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="ai" data-name="prompt studio ai prompts write improve">
+            <div class="card-top"><h3>Prompt Studio</h3><span class="badge">AI &amp; Prompts</span></div>
+            <p>Write, test, and improve AI prompts in one place.</p>
+            <a class="card-link" href="https://cockroach-prompt-studio.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="ai" data-name="kimi chat ai assistant chatbot">
+            <div class="card-top"><h3>Kimi</h3><span class="badge">AI Chat</span></div>
+            <p>Kimi Chat — a clean web chat page for talking with Kimi AI.</p>
+            <a class="card-link" href="https://cockroach-kimi-chat.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="media" data-name="icon search icons symbols design">
+            <div class="card-top"><h3>Icon</h3><span class="badge">Design</span></div>
+            <p>Icon Search — find icons to use in your designs and projects.</p>
+            <a class="card-link" href="https://cockroach-icon-search.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="ai" data-name="blog ai prompts articles read tips">
+            <div class="card-top"><h3>Blog</h3><span class="badge">Read</span></div>
+            <p>AI Prompts Blog with prompt examples and tips to read.</p>
+            <a class="card-link" href="https://cockroach-ai-prompts-blog.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="more" data-name="website apk android app convert apk">
+            <div class="card-top"><h3>Website APK</h3><span class="badge">Android</span></div>
+            <p>Website to APK — package a website as an Android app.</p>
+            <a class="card-link" href="https://cockroach-website-to-apk.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="download" data-name="clipcutter clip cutter cut video shorts clips">
+            <div class="card-top"><h3>ClipCutter</h3><span class="badge">Video</span></div>
+            <p>Cut clips from videos for shorts, reels, and posts.</p>
+            <a class="card-link" href="https://cockroach-clipcutter-4059c5.apps.deployvera.com" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="more" data-name="pair pa app tool pair">
+            <div class="card-top"><h3>Pair</h3><span class="badge">Web App</span></div>
+            <p>Pair — a small web app hosted on a lightweight server.</p>
+            <a class="card-link" href="https://cockroach-pa.wispbyte.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+
+          <article class="card tool-card" data-category="more" data-name="retroverse retro fun games pixel">
+            <div class="card-top"><h3>RetroVerse</h3><span class="badge">Fun</span></div>
+            <p>A retro-style web project I built for fun and nostalgia.</p>
+            <a class="card-link" href="https://cockroach-retroverse.vercel.app" target="_blank" rel="noopener noreferrer">Open tool ↗</a>
+          </article>
+        </div>
+
+        <div class="empty-state" id="tools-empty">
+          <p><strong>No tools match that search.</strong></p>
+          <button type="button" class="btn btn-secondary btn-small" id="tools-reset">Show all 23 tools</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section id="featured">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Featured</span>
+          <h2>Featured tools to try first</h2>
+          <p class="muted">Five good starting points if you don't know where to begin.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card featured-card tilt">
+            <div class="card-top"><span class="featured-num">01</span><span class="badge">Main site</span></div>
+            <h3>Downloader</h3>
+            <p>My main tools hub on its own domain. A good first stop if you want to see what Cockroach is about.</p>
+            <a class="card-link" href="https://cockroachcyber.web.id" target="_blank" rel="noopener noreferrer">Visit Downloader ↗</a>
+          </article>
+          <article class="card featured-card tilt">
+            <div class="card-top"><span class="featured-num">02</span><span class="badge">AI Image</span></div>
+            <h3>AI Image Studio</h3>
+            <p>Make images with AI straight from your browser without installing a big app on your phone.</p>
+            <a class="card-link" href="https://cockroach-ai-image-studio.vercel.app" target="_blank" rel="noopener noreferrer">Try Image Studio ↗</a>
+          </article>
+          <article class="card featured-card tilt">
+            <div class="card-top"><span class="featured-num">03</span><span class="badge">Android</span></div>
+            <h3>Website to APK</h3>
+            <p>Turn a website into an Android APK. Useful for site owners who want an app icon on Android phones.</p>
+            <a class="card-link" href="https://cockroach-website-to-apk.vercel.app" target="_blank" rel="noopener noreferrer">Try Website APK ↗</a>
+          </article>
+          <article class="card featured-card tilt">
+            <div class="card-top"><span class="featured-num">04</span><span class="badge">Video</span></div>
+            <h3>ClipCutter</h3>
+            <p>Cut video clips for short-form content without needing a heavy desktop video editor.</p>
+            <a class="card-link" href="https://cockroach-clipcutter-4059c5.apps.deployvera.com" target="_blank" rel="noopener noreferrer">Open ClipCutter ↗</a>
+          </article>
+          <article class="card featured-card tilt">
+            <div class="card-top"><span class="featured-num">05</span><span class="badge">AI Prompts</span></div>
+            <h3>Prompt Studio</h3>
+            <p>A simple place to write and improve prompts for AI tools — handy if you use AI for work or content.</p>
+            <a class="card-link" href="https://cockroach-prompt-studio.vercel.app" target="_blank" rel="noopener noreferrer">Open Prompt Studio ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Skills</span>
+          <h2>What I can do</h2>
+          <p class="muted">Practical skills learned by building and shipping real web tools.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Web &amp; Mobile Web Apps</h3>
+            <p>Building clean HTML, CSS, and JavaScript pages that work well on small screens and simple Android browsers.</p>
+          </div>
+          <div class="card">
+            <h3>Lightweight &amp; Low-Bandwidth Pages</h3>
+            <p>Keeping pages small, avoiding heavy scripts, and designing so pages load on slow 3G or weak Wi-Fi.</p>
+          </div>
+          <div class="card">
+            <h3>AI Tool Integration</h3>
+            <p>Connecting AI features like chat, image generation, and prompts into simple browser interfaces.</p>
+          </div>
+          <div class="card">
+            <h3>Downloader &amp; Media Utilities</h3>
+            <p>Making practical browser tools for downloading, trimming, converting, and working with files.</p>
+          </div>
+          <div class="card">
+            <h3>Website to Android APK</h3>
+            <p>Wrapping websites into Android APK packages so a site can be opened like an app on a phone.</p>
+          </div>
+          <div class="card">
+            <h3>Free Deployment &amp; Hosting</h3>
+            <p>Publishing projects on free and low-cost platforms such as Vercel, Hugging Face Spaces, and web app hosts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Services</span>
+          <h2>What I can build for you</h2>
+          <p class="muted">Tell me your idea in simple words. Message me on WhatsApp and we can talk about what is possible.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Simple Websites</h3>
+            <p>Personal pages, small business sites, and landing pages that load fast on mobile data.</p>
+            <ul>
+              <li>Clear text and mobile-friendly layout</li>
+              <li>WhatsApp and contact buttons built in</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Custom Small Web Tools</h3>
+            <p>A small browser tool that solves one specific job for you or your audience.</p>
+            <ul>
+              <li>Converters, calculators, text or utility tools</li>
+              <li>Works without installing an app</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Mobile Web Apps &amp; AI Features</h3>
+            <p>Simple web apps with AI features like chat, prompts, or content helpers.</p>
+            <ul>
+              <li>Clean mobile screens with easy buttons</li>
+              <li>Free hosting options where possible</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Website to Android APK</h3>
+            <p>Turning an existing website into a simple Android APK package you can share.</p>
+            <ul>
+              <li>App icon and direct opening from Android</li>
+              <li>Good for simple Android phones</li>
+            </ul>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top: 24px;">
+          <a class="btn" href="https://wa.me/923052345381?text=Hi%20Usman%2C%20I%20want%20to%20talk%20about%20building%20a%20project." target="_blank" rel="noopener noreferrer">Discuss a project on WhatsApp</a>
+          <a class="btn btn-secondary" href="#contact">Use the contact form</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Contact</span>
+          <h2>Get in touch</h2>
+          <p class="muted">Fastest way to reach me is WhatsApp. You can also email me, follow my channel, or find me on social media.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <ul class="contact-links">
+              <li>
+                <a href="https://wa.me/923052345381" target="_blank" rel="noopener noreferrer">
+                  <strong>WhatsApp: +92 305 2345381</strong>
+                  <span>Message me directly on WhatsApp ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://whatsapp.com/channel/0029VbCoIxx90x2p9Hkl7D2s" target="_blank" rel="noopener noreferrer">
+                  <strong>WhatsApp Channel</strong>
+                  <span>Follow for new tools and updates ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:usmanbalouch2762@gmail.com">
+                  <strong>Email</strong>
+                  <span>usmanbalouch2762@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/usmanbalouch2762" target="_blank" rel="noopener noreferrer">
+                  <strong>GitHub</strong>
+                  <span>github.com/usmanbalouch2762 ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.tiktok.com/@broken_ceo_drama" target="_blank" rel="noopener noreferrer">
+                  <strong>TikTok</strong>
+                  <span>@broken_ceo_drama ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://cockroach-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">
+                  <strong>Old Portfolio</strong>
+                  <span>cockroach-portfolio.vercel.app ↗</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="info-box" style="margin-top: 16px;">
+              <h3>CV</h3>
+              <p class="muted" style="margin-bottom: 12px;">Want my CV? View it in your browser or download the PDF.</p>
+              <div class="btn-row">
+                <a class="btn btn-secondary btn-small" href="cv.html" target="_blank" rel="noopener noreferrer">View CV</a>
+                <a class="btn btn-secondary btn-small" href="usman-balouch-cv.pdf" download>Download PDF</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <h3>Send a quick message</h3>
+            <p class="muted" style="font-size: 0.88rem;">
+              This form does not store your details on a server. It prepares your message for WhatsApp, email, or copy.
+            </p>
+            <div class="field">
+              <label for="cf-name">Your name</label>
+              <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="cf-topic">What is it about?</label>
+              <select id="cf-topic" name="topic">
+                <option value="General question">General question</option>
+                <option value="Website">I want a website</option>
+                <option value="Custom web tool">I want a custom web tool</option>
+                <option value="Website to APK">I want a website to APK</option>
+                <option value="Feedback on a tool">Feedback on one of my tools</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cf-message">Your message</label>
+              <textarea id="cf-message" name="message" placeholder="Write what you need in simple English..." required></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn" data-send="whatsapp">Send on WhatsApp</button>
+              <button type="button" class="btn btn-secondary" data-send="email">Send by Email</button>
+              <button type="button" class="btn btn-secondary" id="cf-copy">Copy</button>
+            </div>
+            <p class="form-status" id="cf-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="mailto:usmanbalouch2762@gmail.com">usmanbalouch2762@gmail.com</a>
+        <a href="https://github.com/usmanbalouch2762" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.tiktok.com/@broken_ceo_drama" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://whatsapp.com/channel/0029VbCoIxx90x2p9Hkl7D2s" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+        <a href="https://cockroach-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">Old Portfolio</a>
+      </div>
+      <p>© <span id="year">2025</span> Usman Balouch — Cockroach. Built light for mobile and slow internet.</p>
+    </div>
+  </footer>
+
+  <div class="quick-bar" aria-label="Quick actions">
+    <a class="btn btn-secondary" href="#tools">My Tools</a>
+    <a class="btn" href="https://wa.me/923052345381" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      /* ---------------- Lightweight 3D Canvas Core ---------------- */
+      var canvas = document.getElementById('hero-canvas');
+      var scene3d = document.getElementById('scene-3d');
+      var toggleBtn = document.getElementById('motion-toggle');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var paused = reduceMotion;
+
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var W = 400, H = 400, dpr = 1;
+
+        function resize() {
+          var rect = canvas.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+          W = Math.max(rect.width, 200);
+          H = Math.max(rect.height, 200);
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        var t = (1 + Math.sqrt(5)) / 2;
+        var rawVerts = [
+          [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+          [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+          [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]
+        ];
+        function norm(v, s) {
+          var l = Math.sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
+          return [v[0]/l*s, v[1]/l*s, v[2]/l*s];
+        }
+        var verts = rawVerts.map(function (v) { return norm(v, 1); });
+        var edges = [];
+        for (var i = 0; i < verts.length; i++) {
+          for (var j = i + 1; j < verts.length; j++) {
+            var dx = verts[i][0]-verts[j][0], dy = verts[i][1]-verts[j][1], dz = verts[i][2]-verts[j][2];
+            var d = Math.sqrt(dx*dx + dy*dy + dz*dz);
+            if (d < 1.1) edges.push([i, j]);
+          }
+        }
+        var innerVerts = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(function(v){ return norm(v, 0.52); });
+        var innerEdges = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[2,5],[3,4],[3,5]];
+
+        var stars = [];
+        for (var s = 0; s < 70; s++) {
+          stars.push([(Math.random()-0.5)*4, (Math.random()-0.5)*4, (Math.random()-0.5)*4]);
+        }
+
+        function rotate(v, ax, ay, az) {
+          var x = v[0], y = v[1], z = v[2];
+          var cy = Math.cos(ay), sy = Math.sin(ay);
+          var x1 = x*cy + z*sy, z1 = -x*sy + z*cy;
+          var cx = Math.cos(ax), sx = Math.sin(ax);
+          var y2 = y*cx - z1*sx, z2 = y*sx + z1*cx;
+          var cz = Math.cos(az), sz = Math.sin(az);
+          return [x1*cz - y2*sz, x1*sz + y2*cz, z2];
+        }
+
+        var ptrX = 0, ptrY = 0;
+        if (!reduceMotion) {
+          document.querySelector('.scene-wrap').addEventListener('pointermove', function (e) {
+            var r = canvas.getBoundingClientRect();
+            ptrX = ((e.clientX - r.left) / r.width - 0.5) * 0.8;
+            ptrY = ((e.clientY - r.top) / r.height - 0.5) * 0.8;
+          });
+        }
+
+        function project(v, scale, dist) {
+          var p = dist / (dist - v[2]);
+          return [W/2 + v[0]*scale*p, H/2 + v[1]*scale*p, v[2]];
+        }
+
+        var visible = true;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+          }).observe(canvas);
+        }
+
+        function drawFrame(time) {
+          ctx.clearRect(0, 0, W, H);
+          var ax = 0.35 + ptrY + time * 0.00022;
+          var ay = time * 0.00038 + ptrX;
+          var az = Math.sin(time * 0.0002) * 0.18;
+          var scale = Math.min(W, H) * 0.27;
+          var dist = 3.4;
+
+          stars.forEach(function (s) {
+            var rv = rotate(s, ax * 0.4, ay * 0.4, 0);
+            var p = project(rv, scale * 0.55, 4.5);
+            var alpha = Math.max(0.1, Math.min(0.6, (rv[2] + 2) / 4));
+            ctx.fillStyle = 'rgba(56, 242, 198, ' + alpha.toFixed(2) + ')';
+            ctx.fillRect(p[0], p[1], 1.6, 1.6);
+          });
+
+          ctx.beginPath();
+          for (var k = 0; k <= 64; k++) {
+            var a = (k / 64) * Math.PI * 2;
+            var rv = rotate([Math.cos(a)*1.38, 0, Math.sin(a)*1.38], 0.42, ay*0.25, 0.2);
+            var p = project(rv, scale, dist);
+            if (k === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+          ctx.strokeStyle = 'rgba(56, 242, 198, 0.3)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          var pv = verts.map(function (v) { return project(rotate(v, ax, ay, az), scale, dist); });
+
+          var g = ctx.createRadialGradient(W/2, H/2, 10, W/2, H/2, scale*1.35);
+          g.addColorStop(0, 'rgba(184, 255, 41, 0.16)');
+          g.addColorStop(1, 'rgba(184, 255, 41, 0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+
+          edges.forEach(function (e) {
+            var a = pv[e[0]], b = pv[e[1]];
+            var depth = (a[2] + b[2]) / 2;
+            var alpha = Math.max(0.22, Math.min(1, 0.65 + depth * 0.4));
+            ctx.strokeStyle = 'rgba(184, 255, 41, ' + alpha.toFixed(2) + ')';
+            ctx.lineWidth = 1.2 + Math.max(0, depth) * 0.9;
+            ctx.beginPath();
+            ctx.moveTo(a[0], a[1]);
+            ctx.lineTo(b[0], b[1]);
+            ctx.stroke();
+          });
+
+          pv.forEach(function (p) {
+            ctx.fillStyle = '#b8ff29';
+            ctx.beginPath();
+            ctx.arc(p[0], p[1], 2.4 + Math.max(0, p[2]) * 1.3, 0, Math.PI*2);
+            ctx.fill();
+          });
+
+          var iv = innerVerts.map(function (v) { return project(rotate(v, -ay*1.4, ax*1.2, -az*1.5), scale, dist); });
+          ctx.strokeStyle = '#38f2c6';
+          ctx.lineWidth = 1.6;
+          ctx.shadowColor = 'rgba(56, 242, 198, 0.8)';
+          ctx.shadowBlur = 12;
+          innerEdges.forEach(function (e) {
+            ctx.beginPath();
+            ctx.moveTo(iv[e[0]][0], iv[e[0]][1]);
+            ctx.lineTo(iv[e[1]][0], iv[e[1]][1]);
+            ctx.stroke();
+          });
+          ctx.shadowBlur = 0;
+        }
+
+        var t0 = 0;
+        function loop(now) {
+          if (!paused && visible) {
+            if (!t0) t0 = now;
+            drawFrame(now - t0 + 1200);
+          }
+          requestAnimationFrame(loop);
+        }
+        drawFrame(1200);
+        if (!reduceMotion) requestAnimationFrame(loop);
+
+        if (toggleBtn) {
+          if (reduceMotion) toggleBtn.textContent = 'Start 3D motion';
+          toggleBtn.addEventListener('click', function () {
+            paused = !paused;
+            toggleBtn.textContent = paused ? 'Start 3D motion' : 'Pause 3D motion';
+          });
+        }
+      }
+
+      var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion;
+      if (scene3d && canHover) {
+        scene3d.addEventListener('pointermove', function (e) {
+          var r = scene3d.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          scene3d.style.transform = 'rotateX(' + (6 - py * 14) + 'deg) rotateY(' + (-10 + px * 16) + 'deg)';
+        });
+        scene3d.addEventListener('pointerleave', function () {
+          scene3d.style.transform = 'rotateX(6deg) rotateY(-10deg)';
+        });
+
+        Array.prototype.slice.call(document.querySelectorAll('.tilt')).forEach(function (card) {
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width - 0.5;
+            var py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = 'perspective(900px) rotateX(' + (-py * 10) + 'deg) rotateY(' + (px * 12) + 'deg) translateY(-4px)';
+          });
+          card.addEventListener('pointerleave', function () {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* ---------------- Tools search & filter ---------------- */
+      var searchInput = document.getElementById('tool-search');
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card'));
+      var countEl = document.getElementById('tools-count');
+      var emptyEl = document.getElementById('tools-empty');
+      var resetBtn = document.getElementById('tools-reset');
+      var activeFilter = 'all';
+
+      function applyFilter() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var matchesCat = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+          var text = (card.getAttribute('data-name') + ' ' + card.textContent).toLowerCase();
+          var matchesQuery = !q || text.indexOf(q) !== -1;
+          var show = matchesCat && matchesQuery;
+          card.hidden = !show;
+          if (show) shown++;
+        });
+        if (countEl) {
+          countEl.textContent = (shown === cards.length && !q && activeFilter === 'all')
+            ? 'Showing all 23 tools'
+            : 'Showing ' + shown + ' of ' + cards.length + ' tools';
+        }
+        if (emptyEl) emptyEl.classList.toggle('is-visible', shown === 0);
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+          applyFilter();
+        });
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          activeFilter = 'all';
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+          applyFilter();
+          searchInput.focus();
+        });
+      }
+
+      /* ---------------- Contact form ---------------- */
+      var form = document.getElementById('contact-form');
+      var statusEl = document.getElementById('cf-status');
+
+      function buildMessage() {
+        var name = document.getElementById('cf-name').value.trim();
+        var topic = document.getElementById('cf-topic').value;
+        var msg = document.getElementById('cf-message').value.trim();
+        return {
+          text: 'Hi Usman, my name is ' + (name || '-') + '.\nTopic: ' + topic + '\n\n' + msg,
+          ready: Boolean(name && msg)
+        };
+      }
+
+      function send(method) {
+        var data = buildMessage();
+        if (!data.ready) {
+          if (statusEl) statusEl.textContent = 'Please fill in your name and message first.';
+          if (form && form.reportValidity) form.reportValidity();
+          return;
+        }
+        if (statusEl) statusEl.textContent = '';
+        if (method === 'whatsapp') {
+          window.open('https://wa.me/923052345381?text=' + encodeURIComponent(data.text), '_blank', 'noopener');
+        } else if (method === 'email') {
+          var subject = 'Portfolio message: ' + document.getElementById('cf-topic').value;
+          window.location.href = 'mailto:usmanbalouch2762@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(data.text);
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          send('whatsapp');
+        });
+        Array.prototype.slice.call(form.querySelectorAll('[data-send]')).forEach(function (btn) {
+          btn.addEventListener('click', function () { send(btn.getAttribute('data-send')); });
+        });
+      }
+
+      var copyBtn = document.getElementById('cf-copy');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var data = buildMessage();
+          if (!data.ready) {
+            if (statusEl) statusEl.textContent = 'Please fill in your name and message first.';
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(data.text).then(function () {
+              if (statusEl) statusEl.textContent = 'Message copied. Paste it anywhere to send.';
+            }, function () {
+              if (statusEl) statusEl.textContent = 'Could not copy automatically. Please select and copy the text.';
+            });
+          } else if (statusEl) {
+            statusEl.textContent = 'Copy not supported in this browser. You can use WhatsApp or Email.';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
